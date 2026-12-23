@@ -19,6 +19,9 @@ class Main extends Mod {
 	/** The layers of what stands on the floor: the sorted one (walls, trees, heroes, monsters), and the one above a fade. */
 	static final STANDING = [20, 35];
 
+	/** How far the view goes back at most, in percent. */
+	static inline final MOST_AWAY = 40;
+
 	var ctx:Context;
 
 	var facade:DBFacade;
@@ -77,7 +80,7 @@ class Main extends Mod {
 		on = ctx.settings.flag("tilted", "3D view", "Leans the dungeon's floor back so it looks 3D.", true);
 		strength = ctx.settings.slider("strength", "Strength", "How far the floor leans back, in percent.", 10, 100, 5, 70);
 		objects = ctx.settings.slider("objects", "Object lean", "How much walls and trees lean with the floor, in percent. 0: upright.", 0, 100, 5, 50);
-		away = ctx.settings.slider("away", "Zoom out", "How much more of the dungeon the leaned view shows, in percent. 70: nearly a whole floor.", 0, 70, 2, 20);
+		away = ctx.settings.slider("away", "Zoom out", "How much more of the dungeon the leaned view shows, in percent.", 0, MOST_AWAY, 2, 20);
 		var looks:Array<Dynamic> = [
 			{value: "off", label: "Off"},
 			{value: "golden", label: "Golden"},
@@ -197,7 +200,7 @@ class Main extends Mod {
 				}
 		side = Math.abs(to - side) < 0.002 ? to : side + (to - side) * Math.min(1, passed / 450);
 		// The camera goes back as the view leans
-		var size = 1 - away.value / 100 * Math.min(1, lean * 100 / strength.value);
+		var size = 1 - Math.min(MOST_AWAY, away.value) / 100 * Math.min(1, lean * 100 / strength.value);
 		tilt.set(lean, side, size, starling.stage.stageWidth, starling.stage.stageHeight);
 		camera.zoomTo(tilt.camera);
 	}

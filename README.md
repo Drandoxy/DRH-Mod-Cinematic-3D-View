@@ -4,7 +4,7 @@
 Makes the dungeon look 3D and gives it a film look. The game's own art is used: the floor leans away from you, what is far gets smaller, and walls, trees, heroes and monsters stand upright on it.
 
 - Colour filters for the dungeon: Golden, Vivid or Moonlight. The HUD keeps its own colours.
-- Zoom out to see more of the dungeon, up to nearly a whole floor.
+- Zoom out to see more of the dungeon.
 - The view sways a little to the side you walk to.
 - Clicking and aiming with the mouse still hits the spot you point at.
 - Only the picture changes. Positions, hits and what the server gets are the same as without the mod.
@@ -33,7 +33,7 @@ The filters:
 
 ![Golden, Vivid and Moonlight](docs/images/filters.jpg)
 
-Zoomed out:
+Zoomed out all the way:
 
 ![Zoomed out](docs/images/zoom-out.jpg)
 
