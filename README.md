@@ -25,9 +25,13 @@ In MODS:
 
 ## Preview
 
-Without and with the mod:
+Before:
 
-![Without and with the mod](docs/images/without-and-with.jpg)
+![Before](docs/images/before.jpg)
+
+After:
+
+![After](docs/images/after.jpg)
 
 The filters:
 
