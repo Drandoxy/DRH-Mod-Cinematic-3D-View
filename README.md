@@ -7,7 +7,7 @@ Makes the dungeon look 3D and gives it a film look. The game's own art is used: 
 - Zoom out to see more of the dungeon.
 - The view sways a little to the side you walk to.
 - Clicking and aiming with the mouse still hits the spot you point at.
-- Only the picture changes. Positions, hits and what the server gets are the same as without the mod.
+- The game itself stays the same, with one exception: homing shots look for their target in what you see, so they may pick another one. It makes little difference, sometimes for you, sometimes against you.
 
 It costs some FPS, more the farther you zoom out. The filters cost next to nothing.
 <!-- /drh:show -->

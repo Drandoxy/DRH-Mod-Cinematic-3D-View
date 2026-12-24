@@ -242,7 +242,7 @@ class Main extends Mod {
 		if (errors > 3) {
 			tilt.set(0, 0, 1, 1920, 1080);
 			if (camera != null)
-				camera.zoomTo(1);
+				camera.release();
 			if (look != null)
 				look.destroy();
 			ctx.log("the view stays flat");
@@ -252,7 +252,7 @@ class Main extends Mod {
 	override public function dispose():Void {
 		tilt.set(0, 0, 1, 1920, 1080);
 		if (camera != null)
-			camera.zoomTo(1);
+			camera.release();
 		errors = 100;
 		if (ctx != null)
 			ctx.overlay.removeEventListener(Event.ENTER_FRAME, frame);
