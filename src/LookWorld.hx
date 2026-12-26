@@ -11,6 +11,9 @@ import starling.rendering.Painter;
 class LookWorld extends StarlingWorld {
 	public var look:FragmentFilter;
 
+	/** Whose numbers the filter draws with; set before the filter is. */
+	public var numbers:Look;
+
 	var inside = 0;
 
 	public function new() {
@@ -36,6 +39,7 @@ class LookWorld extends StarlingWorld {
 		painter.cacheEnabled = true;
 		super.render(painter);
 		painter.finishMeshBatch();
+		numbers.give(painter);
 		painter.cacheEnabled = cache;
 	}
 }

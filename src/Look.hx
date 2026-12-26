@@ -5,6 +5,7 @@ import openfl.geom.Matrix3D;
 import starling.core.Starling;
 import starling.filters.FragmentFilter;
 import starling.rendering.FilterEffect;
+import starling.rendering.Painter;
 import starling.rendering.Program;
 
 /** Other colours for the dungeon, not for the HUD: one of three filters, as strong as wanted. One pass over the picture. */
@@ -14,7 +15,7 @@ class Look {
 	/** The program's name for a plain texture (the game adds the kind of texture to it). */
 	static inline final PROGRAM = "cinematic_3d_view_look#1";
 
-	/** Its numbers are in registers no program of the game uses, so they stay as set. */
+	/** Its numbers start here. Registers are shared by all programs, so they are given right before the filter draws. */
 	static inline final FIRST = 20;
 
 	var starling:Starling;
@@ -60,11 +61,19 @@ class Look {
 		var painter = starling.painter_instance;
 		if (!painter.hasProgram(PROGRAM))
 			painter.registerProgram(PROGRAM, program());
+	}
+
+	/**
+	 * Between the dungeon and the filter: what draws the dungeon (the game or another mod) may set the same
+	 * registers, so numbers set before it would not be ours any more.
+	 */
+	public function give(painter:Painter):Void {
 		painter.context.setProgramConstantsFromVector("fragment", FIRST, first);
 		painter.context.setProgramConstantsFromVector("fragment", FIRST + 4, second);
 	}
 
 	function attach():Void {
+		holder.numbers = this;
 		filter.setTarget(holder);
 		holder.look = filter;
 	}
